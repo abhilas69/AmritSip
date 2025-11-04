@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - AmritSip</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-page {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart-item-details {
+            flex: 1;
+            padding: 0 1rem;
+        }
+        .cart-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .cart-summary {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+        .back-link {
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cart-page">
+            <div class="cart-header">
+                <a href="index.html" class="back-link">← Back to Shopping</a>
+                <h1>Your Cart</h1>
+            </div>
+
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items will be inserted here by JS -->
+            </div>
+
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span id="cartTotal">₹0</span>
+                </div>
+                <button class="btn checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get cart data from localStorage (shared with main page)
+        let cart = JSON.parse(localStorage.getItem('amritsip_cart') || '[]');
+        
+        function updateCartUI() {
+            const cartItemsEl = document.getElementById('cartItems');
+            const cartTotalEl = document.getElementById('cartTotal');
+            let total = 0;
+
+            cartItemsEl.innerHTML = '';
+            if(cart.length === 0) {
+                cartItemsEl.innerHTML = '<div class="cart-item">Your cart is empty</div>';
+                cartTotalEl.innerText = '₹0';
+                return;
+            }
+
+
+
+            
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                const imgSrc = item.img || `allimages/phonepay.jpeg${encodeURIComponent(item.id)}/120/120`;
+                div.innerHTML = `
+                    <img src="${imgSrc}" alt="${item.name}">
+                    <div class="cart-item-details">
+                        <div style="font-weight:700">${item.name}</div>
+                        <div class="small muted">₹${item.price} • Qty: ${item.qty}</div>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="icon-btn" onclick="changeQty('${item.id}', -1)">−</button>
+                        <button class="icon-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                    </div>
+                `;
+                cartItemsEl.appendChild(div);
+            });
+
+            cartTotalEl.innerText = `₹${total}`;
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            
+            item.qty += delta;
+            if (item.qty <= 0) {
+                const idx = cart.indexOf(item);
+                if (idx >= 0) cart.splice(idx, 1);
+            }
+            
+            localStorage.setItem('amritsip_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            window.location.href = 'checkout.html';
+        }
+
+        // Initialize cart UI
+        updateCartUI();
+    </script>
+</body>
+</html>

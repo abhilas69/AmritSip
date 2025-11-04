@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AmritSip— Modern E‑Commerce</title>
+    <meta name="description" content="Aeron — clean, modern e-commerce demo (HTML/CSS/JS single file)">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- navbar  -->
+        <header>
+            <div class="nav-left">
+                <div class="left-label">
+                    <h1>AmritSip</h1>
+                    <p class="tagline">Ice creams & fresh drinks</p>
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <div class="logo" aria-hidden>
+                    <img src="allimages/logo.jpg" alt="AmritSip logo" width="36" height="36" />
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <nav id="mainNav">
+                    <a href="#home">Home</a>
+                    <a href="#contact" class="contact-link">Contact</a>
+                    <a href="#delivery">Delivery Address</a>
+                </nav>
+                <div class="actions">
+                    <!-- contact button: shown on small screens in place of search -->
+                    <button id="contactBtn" class="contact-btn icon-btn" title="Contact" aria-label="Contact us" style="display:none">📞</button>
+                    <button class="icon-btn" id="cartBtn" title="Open cart" aria-label="Open cart">🛒
+                        <span id="cartCount" class="cart-badge">0</span>
+                    </button>
+                    <button class="icon-btn menu-toggle" id="menuBtn" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section id="home" class="hero">
+                <div class="hero-left">
+                    <div class="badge">NEW DROP</div>
+                    <h2 class="title">AmritSip — Sweet Moments Baked to Perfection.</h2>
+                    <p class="subtitle">Freshly baked delights, exquisite flavors, and beautiful designs for all
+                        celebrations.</p>
+                    <div class="hero-cta">
+                        <button class="btn" onclick="scrollToSection('products')">Shop Collection</button>
+                        <button class="btn alt" onclick="scrollToSection('about')">Our Story</button>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="slider" id="slider">
+                        <div class="slide" style="background-image:url('allimages/Red velvet creamed cake.jpg');">
+                            <div class="meta">
+                                <div style="font-weight:800;font-size:1.1rem">Red velvet creamed cake</div>
+                                <div class="small">From ₹70</div>
+                            </div>
+                        </div>
+                        <div class="slide" style="background-image: url(&quot;allimages/AmritSip's chocolate milk shake.jpg&quot;);">
+                            <div class="meta">
+                                <div style="font-weight:800;font-size:1.1rem">Chocolate Milk Shake</div>
+                                <div class="small">From ₹120</div>
+                            </div>
+                        </div>
+                        <div class="slide" style="background-image:url('allimages/Tropical fruit cloud cake.jpg');">
+                            <div class="meta">
+                                <div style="font-weight:800;font-size:1.1rem">Tropical Fruit Cake</div>
+                                <div class="small">From ₹120</div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="slider-controls">
+                        <div>
+                            <button class="icon-btn" onclick="prevSlide()">◀</button>
+                        </div>
+                        <div id="dots" style="display:flex;align-items:center"></div>
+                        <div>
+                            <button class="icon-btn" onclick="nextSlide()">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="products" class="section">
+                <h2> Products for you</h2>
+                <div class="products" id="productGrid">
+                    <!-- Product cards (example list) -->
+
+                    <article class="card" data-id="p1" data-name="chocolate milk shake" data-price="120">
+                        <div class="thumb"><img src="allimages/AmritSip's chocolate milk shake.jpg"
+                                alt="AmritSip's chocolate milk shake"><span class="discount">-10%</span></div>
+                        <div>
+                            <div class="pname">chocolate milk shake</div>
+                            <div class="small muted">AmritSip's chocolate milk shake</div>
+                        </div>
+                        <div class="meta">
+                            <div class="price">₹120</div>
+                            <div class="actions">
+                                <button class="btn" onclick="addToCart(event)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-id="p2" data-name="fine cold coffee" data-price="70">
+                        <div class="thumb"><img src="allimages/AmritSip's Fine Cold coffee.jpg"
+                                alt="AmritSip's fine cold coffee"><span class="discount">-15%</span></div>
+                        <div>
+                            <div class="pname">Fine Cold Coffee</div>
+                            <div class="small muted">AmritSip's Fine Cold Coffee</div>
+                        </div>
+                        <div class="meta">
+                            <div class="price">₹70</div>
+                            <div class="actions">
+                                <button class="btn" onclick="addToCart(event)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-id="p3" data-name="Blueberry Bliss Cloud Cake" data-price="80">
+                        <div class="thumb"><img src="allimages/Blueberry bliss cloud cake.jpg"
+                                alt="Blueberry Bliss Cloud Cake"><span class="discount">-12%</span></div>
+                        <div>
+                            <div class="pname">Blueberry Bliss Cloud Cake</div>
+                            <div class="small muted">AmritSip's Blueberry Bliss Cloud Cake</div>
+                        </div>
+                        <div class="meta">
+                            <div class="price">₹80</div>
+                            <div class="actions">
+                                <button class="btn" onclick="addToCart(event)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-id="p4" data-name="Chocolate melt cloud cake" data-price="70">
+                        <div class="thumb"><img src="allimages/Chocolate melt cloud cake.jpg"
+                                alt="chocolate melt cloud cake"></div>
+                        <div>
+                            <div class="pname">Chocolate melt cloud cake</div>
+                            <div class="small muted">AmritSip's Chocolate melt cloud cake</div>
+                        </div>
+                        <div class="meta">
+                            <div class="price">₹70</div>
+                            <div class="actions">
+                                <button class="btn" onclick="addToCart(event)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-id="p5" data-name="Chocolate truffle cloud cake" data-price="80">
+                        <div class="thumb"><img src="allimages/Chocolate truffle cloud cake.jpg"
+                                alt="chocolate truffle cloud cake"></div>
+                        <div>
+                            <div class="pname">Chocolate truffle cloud cake</div>
+                            <div class="small muted">AmritSip's Chocolate truffle cloud cake</div>
+                        </div>
+                        <div class="meta">
+                            <div class="price">₹80</div>
+                            <div class="actions">
+                                <button class="btn" onclick="addToCart(event)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-id="p6" data-name="Oreo delight cloud cake" data-price="100">
+                        <div class="thumb"><img src="allimages/Oreo delight cloud cake.jpg"
+                                alt="Oreo delight cloud cake"><span class="discount">-20%</span></div>
+                        <div>
+                            <div class="pname">Oreo delight cloud cake</div>
+                            <div class="small muted">AmritSip's Oreo delight cloud cake</div>
+                        </div>
+                        <div class="meta">
+                            <div class="price">₹100</div>
+                            <div class="actions">
+                                <button class="btn" onclick="addToCart(event)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-id="p7" data-name="Red velvet creamed cake" data-price="70">
+                        <div class="thumb"><img src="allimages/Red velvet creamed cake.jpg"
+                                alt="Red velvet creamed cake"></div>
+                        <div>
+                            <div class="pname">Red velvet creamed cake</div>
+                            <div class="small muted">AmritSip's Red velvet creamed cake</div>
+                        </div>
+                        <div class="meta">
+                            <div class="price">₹70</div>
+                            <div class="actions">
+                                <button class="btn" onclick="addToCart(event)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-id="p8" data-name="Tropical fruit cloud cake" data-price="120">
+                        <div class="thumb"><img src="allimages/Tropical fruit cloud cake.jpg"
+                                alt="Tropical fruit cloud cake"></div>
+                        <div>
+                            <div class="pname">Tropical fruit cloud cake</div>
+                            <div class="small muted">AmritSip's Tropical fruit cloud cake</div>
+                        </div>
+                        <div class="meta">
+                            <div class="price">₹120</div>
+                            <div class="actions">
+                                <button class="btn" onclick="addToCart(event)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-id="p9" data-name="Vanilla dream cloud cake" data-price="60">
+                        <div class="thumb"><img src="allimages/Vanilla dream cloud cake.jpg"
+                                alt="Vanilla dream cloud cake"><span class="discount">-8%</span></div>
+                        <div>
+                            <div class="pname">Vanilla dream cloud cake</div>
+                            <div class="small muted">AmritSip's Vanilla dream cloud cake</div>
+                        </div>
+                        <div class="meta">
+                            <div class="price">₹60</div>
+                            <div class="actions">
+                                <button class="btn" onclick="addToCart(event)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-id="p10" data-name="White dream cloud cake" data-price="80">
+                        <div class="thumb"><img src="allimages/White dream cloud cake.jpg" alt="White dream cloud cake">
+                        </div>
+                        <div>
+                            <div class="pname">White dream cloud cake</div>
+                            <div class="small muted">AmritSip's White dream cloud cake</div>
+                        </div>
+                        <div class="meta">
+                            <div class="price">₹80</div>
+                            <div class="actions">
+                                <button class="btn" onclick="addToCart(event)">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <section id="about" class="section">
+                <h2>About AmritSip</h2>
+                <div class="split">
+                    <div class="about-card">
+                        <p><strong>Our mission</strong> — At AmritSip, we craft delightful cakes and sweet treats made
+                            with [translate:love, creativity], and the finest natural ingredients to bring joy to your
+                            special moments every day.</p>
+                        <p><strong>Our values</strong> — Quality, authenticity, and customer happiness guide everything
+                            we do. We are committed to using sustainable practices and supporting our local community
+                            while creating irresistible flavors.</p>
+                        <p><a class="inline" href="#contact">Connect with us</a> to learn about our ingredients, custom
+                            cake designs, and upcoming collections made just for you.</p>
+                    </div>
+                </div>
+                <div class="about-card"
+                    style="padding:1rem;border-radius:12px;background:var(--card);box-shadow:var(--shadow)">
+                    <p><strong>Our mission</strong> — At <strong>AmritSip</strong>, we craft [translate:delightful
+                        cakes, exquisite flavors], and baked goods made with love, creativity, and the finest natural
+                        ingredients to celebrate every special moment.</p>
+                    <p><strong>Our values</strong> — Quality, authenticity, and customer happiness are at the heart of
+                        everything we do. We emphasize sustainable practices, local sourcing, and innovative recipes
+                        that bring smiles to your table.</p>
+                    <p><a class="inline" href="#contact">Connect with us</a> to discover our latest collections, custom
+                        cakes, and cake designs made just for you.</p>
+                </div>
+
+    </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>Get in Touch</h2>
+        <div class="contact-container">
+            <form id="contactForm" class="contact-form" onsubmit="event.preventDefault(); handleContactSubmit();">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Select a subject</option>
+                        <option value="order">Order Inquiry</option>
+                        <option value="custom">Custom Order Request</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" required placeholder="Type your message here..."></textarea>
+                </div>
+                <button type="submit" class="btn submit-btn">Send Message</button>
+            </form>
+
+            <aside class="contact-info">
+                <div class="info-card">
+                    <h3>Our Location</h3>
+                    <p><i class="location-icon">📍</i> Bhubaneswar, Odisha — India</p>
+                    <div class="contact-details">
+                        <p><i class="phone-icon">📞</i> +91 7684926171</p>
+                        <p><i class="email-icon">✉️</i> abhilasmohapatra66@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <h3>Connect With Us</h3>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/your-handle" target="_blank" class="social-icon">
+                            <i class="instagram-icon">📸</i> Instagram
+                        </a>
+                        <a href="https://wa.me/7684926171" target="_blank" class="social-icon">
+                            <i class="whatsapp-icon">💬</i> WhatsApp
+                        </a>
+                        <a href="https://facebook.com/your-page" target="_blank" class="social-icon">
+                            <i class="facebook-icon">👍</i> Facebook
+                        </a>
+                    </div>
+                </div>
+
+                <div class="business-hours">
+                    <h3>Business Hours</h3>
+                    <p>Monday - Saturday: 9:00 AM - 8:00 PM</p>
+                    <p>Sunday: 10:00 AM - 6:00 PM</p>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        <div style="display:flex;gap:.8rem;align-items:center;flex-direction:column;gap:0.6rem">
+            <div style="display:flex;align-items:center;gap:.6rem">
+                <div class="logo" style="width:40px;height:40px"></div>
+                <div>
+                    <div class="small muted">© <span id="year"></span> AmritSip. All rights reserved.</div>
+                    <div class="muted small">Sweet treats & drinks delivered fresh</div>
+                </div>
+            </div>
+
+            <div class="partners" aria-label="Our partners">
+                <img src="allimages/partner1.png" alt="Partner 1">
+                <img src="allimages/partner2.png" alt="Partner 2">
+                <img src="allimages/partner3.png" alt="Partner 3">
+            </div>
+        </div>
+
+        <div class="small muted">Designed with ♥ ABHILAS MOHAPATRA• by AmritSip</div>
+    </footer>
+
+    <!-- Cart small panel (hidden by default) -->
+    <div id="cartPanel" class="cart-panel" style="display:none">
+        <h3>Your Bag</h3>
+        <div id="cartItems"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.6rem">
+            <div class="small muted">Total:</div>
+            <div style="font-weight:800" id="cartTotal">₹0</div>
+        </div>
+        <div style="margin-top:.6rem;display:flex;gap:.5rem">
+            <button class="btn" onclick="checkout()">Checkout</button>
+            <button class="btn alt" onclick="closeCart()">Close</button>
+        </div>
+    </div>
+
+    <!-- Search modal -->
+    <div id="searchModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn" id="closeSearch">&times;</span>
+            <h3>Search products</h3>
+            <input id="searchInput" type="search" placeholder="Search for cakes, shakes, flavors..." style="width:100%;padding:.8rem;border-radius:8px;border:1px solid #eee;margin-top:0.5rem">
+            <div id="searchResults" style="margin-top:1rem"></div>
+        </div>
+    </div>
+
+    </div>
+
+    <script src="scrept.js"></script>
+</body>
+
+</html>
