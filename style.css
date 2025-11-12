@@ -1,43 +1,43 @@
 :root {
-    /* New warm palette: peach-beige background, pastel accents, deep chocolate text */
-    --bg: #F7E7DA;
-    /* Warm peach-beige page background */
-    --accent: #FFDCC0;
-    /* Pastel peach accent (buttons, highlights) */
-    --highlight: #FFC596;
-    /* Slightly deeper highlight */
-    --brand: #FFB07C;
-    /* Brand accent (used in some UI elements) */
+    --bg: #645b5b;
+    /* Soft Black background */
+    --accent: #FF6F61;
+    /* Muted Coral accent */
+    --highlight: #DAA520;
+    /* Golden Yellow highlight */
+    --brand: #312d29;
+    /* Warm Beige brand color */
 
-    --text: #2F1B12;
-    /* Deep chocolate text */
-    --muted: #8d6e5a;
-    /* Muted brown for secondary text */
-    --card: #ffffff;
-    /* Card surfaces */
+    --text: #0e0d0c;        /* Warm Beige text */
+  --muted: #2d2828;       /* Medium Gray muted text */
+  --card: #FFC69D;
+    /* Dark Gray card background */
 
-    --glass: rgba(255, 255, 255, 0.7);
+    --glass: rgba(245, 232, 216, 0.7);
     --radius: 12px;
-    --shadow: 0 8px 24px rgba(47, 27, 18, 0.06);
+    --shadow: 0 8px 24px rgba(245, 232, 216, 0.06);
     --max-width: 1200px;
     --gap: 1rem;
 
     --font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+
+
+/*  
 @keyframes gradientFlow {
     0% {
-        background-position: 0% 50%;
+        background-position: 0% 25%;
     }
 
     50% {
-        background-position: 100% 50%;
+        background-position: 25% 75%;
     }
 
     100% {
-        background-position: 0% 50%;
+        background-position: 75% 100%;
     }
-}
+}  */
 
 * {
     box-sizing: border-box;
@@ -319,7 +319,7 @@ header {
 
 .left-label {
     font-weight: 700;
-    color: var(--muted);
+    color: var(--bg);
 }
 
 .nav-right nav {
@@ -365,7 +365,7 @@ nav {
 }
 
 nav a {
-    color: var(--text);
+    color: var(--bg);
     text-decoration: none;
     padding: 0.35rem 0.6rem;
     border-radius: 8px;
@@ -396,6 +396,161 @@ header {
     margin: 0;
     font-size: 1rem;
     color: var(--text);
+}
+
+/* ---------- HERO: modern tuned colour & layout ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--gap) * 1.25);
+    align-items: center;
+    padding: 2.2rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 247, 241, 0.75), rgba(255, 238, 226, 0.55));
+    box-shadow: 0 14px 40px rgba(47, 27, 18, 0.08);
+    backdrop-filter: blur(6px) saturate(1.02);
+    margin-bottom: 1.5rem;
+}
+
+.hero-left {
+    padding: 0.6rem 0.9rem;
+}
+
+.hero .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--brand), var(--highlight));
+    color: white;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.6px;
+    box-shadow: 0 6px 18px rgba(255, 176, 124, 0.18);
+}
+
+.hero .title {
+    margin: 0.6rem 0 0.35rem 0;
+    font-size: 2.1rem;
+    line-height: 1.05;
+    font-weight: 800;
+    /* gradient text for modern feel */
+    background: linear-gradient(90deg, #FF6F61, #DAA520, #F5E8D8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+}
+
+.hero .subtitle {
+    margin: 0.5rem 0 1rem 0;
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 46ch;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+    align-items: center;
+}
+
+.hero-cta .btn {
+    background: linear-gradient(90deg, var(--brand), var(--highlight));
+    color: white;
+    border: none;
+    padding: 0.85rem 1.15rem;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(255, 176, 124, 0.12);
+    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.hero-cta .btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(255, 176, 124, 0.16);
+}
+
+.hero-cta .btn.alt {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(47, 27, 18, 0.06);
+}
+
+.hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.slider {
+    width: 100%;
+    height: 320px;
+    display: grid;
+    grid-auto-flow: column;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.slide {
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    min-width: 100%;
+    min-height: 260px;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(47, 27, 18, 0.08);
+    overflow: hidden;
+}
+
+.slide .meta {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.38));
+    color: #fff;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#dots button {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(47, 27, 18, 0.18);
+    border: none;
+    margin: 0 4px;
+    transition: transform 120ms ease, background 120ms ease;
+}
+
+#dots button.active {
+    background: linear-gradient(90deg, var(--brand), var(--highlight));
+    transform: scale(1.15);
+}
+
+/* Responsive: stack hero sections on small screens */
+@media (max-width: 880px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 1.2rem;
+        gap: 1rem;
+    }
+
+    .slider {
+        height: 220px;
+    }
+
+    .hero .title {
+        font-size: 1.5rem;
+    }
 }
 
 .left-label p {
@@ -900,8 +1055,15 @@ footer {
     }
 
     /* show contact button (hidden by default) and hide any search button on phones */
-    .contact-btn { display: inline-flex; align-items: center; justify-content: center; }
-    .search-btn { display: none; }
+    .contact-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .search-btn {
+        display: none;
+    }
 }
 
 /* small helpers */
